@@ -53,6 +53,7 @@ def main():
                     asteroid.split()
                     shot.kill()
                     print(score.total_score)
+                    break
 
         updatable.update(dt)
         screen.fill("black")
