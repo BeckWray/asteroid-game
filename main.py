@@ -7,6 +7,7 @@ from asteroidfield import AsteroidField
 from asteroid import Asteroid
 from circleshape import CircleShape
 from shot import Shot
+from score import Score
 import sys
 
 def main():
@@ -28,6 +29,7 @@ def main():
     Player.containers = (updatable, drawable)
     player = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
     asteroidfield = AsteroidField()
+    score = Score()
 
 
     while True:
@@ -47,8 +49,10 @@ def main():
             for shot in shots:
                 if asteroid.collides_with(shot):
                     log_event("asteroid_shot")
+                    score.add_score(asteroid.radius)
                     asteroid.split()
                     shot.kill()
+                    print(score.total_score)
 
         updatable.update(dt)
         screen.fill("black")
