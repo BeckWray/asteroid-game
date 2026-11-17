@@ -1,6 +1,5 @@
 import pygame
-from pygame.display import update
-from constants import SCREEN_WIDTH, SCREEN_HEIGHT 
+from constants import SCREEN_WIDTH, SCREEN_HEIGHT, SCORE_FONT_SIZE, SCORE_POSITION, SCORE_COLOR
 from logger import log_state, log_event
 from player import Player
 from asteroidfield import AsteroidField
@@ -30,6 +29,7 @@ def main():
     player = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
     asteroidfield = AsteroidField()
     score = Score()
+    score_font = pygame.font.Font(None, SCORE_FONT_SIZE)
 
 
     while True:
@@ -52,13 +52,13 @@ def main():
                     score.add_score(asteroid.radius)
                     asteroid.split()
                     shot.kill()
-                    print(score.total_score)
                     break
 
         updatable.update(dt)
         screen.fill("black")
-        for sprite in drawable:
+        for sprite in drawable: 
             sprite.draw(screen)
+        screen.blit(score_font.render(f"Score: {score.total_score}", True, SCORE_COLOR, None), SCORE_POSITION)
         pygame.display.flip()
 
 
