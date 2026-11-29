@@ -12,8 +12,6 @@ def main():
     dt = 0.0
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
     print(f"Starting Asteroids with pygame version: {pygame.version.ver}")
-    print(f"Screen width: {SCREEN_WIDTH}")
-    print(f"Screen height: {SCREEN_HEIGHT}")
 
     updatable = pygame.sprite.Group()
     drawable = pygame.sprite.Group()
@@ -43,6 +41,20 @@ def main():
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 return
+            if game_state == STATE_GAME_OVER and event.type == pygame.KEYDOWN:
+                # restart game
+                if event.key == pygame.K_r:
+                    for asteroid in asteroids:   
+                        asteroid.kill()
+                    player.reset()
+                    score = Score()
+                    for shot in shots:
+                        shot.kill()
+                    game_state = STATE_GAME_PLAY
+                    
+                # escape to close game when in game over screen 
+                if event.key == pygame.K_ESCAPE:
+                    return
 
         screen.fill("black")
 
