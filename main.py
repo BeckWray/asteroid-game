@@ -33,8 +33,16 @@ def main():
     game_over_font = pygame.font.Font(None, GAME_OVER_FONT_SIZE)
     game_over_render = game_over_font.render("Game Over", True, GAME_OVER_COLOR, None)
     game_over_render_position = game_over_render.get_rect(center = SCREEN_CENTER)
-    game_state = STATE_GAME_PLAY
 
+    restart_font = pygame.font.Font(None, 35)
+    restart_render = restart_font.render("To restart, press 'r'", True, (255, 255, 255), None)
+    restart_render_position = restart_render.get_rect(center = (SCREEN_WIDTH / 2, 500))
+
+    escape_font = pygame.font.Font(None, 35)
+    escape_render = escape_font.render("To close, press 'esc'", True, (255, 255, 255), None)
+    escape_render_position = escape_render.get_rect(center = (SCREEN_WIDTH / 2, 580))
+
+    game_state = STATE_GAME_PLAY
 
     while True:
         dt = clock_instance.tick(60) / 1000
@@ -82,6 +90,8 @@ def main():
             game_over_score_render = score_font.render(f"Score: {score.total_score}", True, SCORE_COLOR, None)
             game_over_score_render_position = game_over_score_render.get_rect(midtop=game_over_render_position.midbottom)
             screen.blit(game_over_score_render, game_over_score_render_position)
+            screen.blit(restart_render, restart_render_position)
+            screen.blit(escape_render, escape_render_position)
 
 
         pygame.display.flip()
