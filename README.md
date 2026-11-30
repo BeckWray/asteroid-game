@@ -23,6 +23,9 @@ Based on the boot.dev project: "Build Asteroids". After completing the guided pr
    ```
 
 ## How to play:
+- Enter to start game
+- Escape to quit
+- R to restart if you die
 - W and S move your ship forwards and backwards
 - A and D rotate your ship to aim
 - Space to shoot
