@@ -1,7 +1,7 @@
 [project]
 name = "asteroid-game"
 version = "0.1.0"
-description = "Fun little asteroids game based on the boot.dev project "Build Asteroids""
+description = "Fun little asteroids game based on the boot.dev project \"Build Asteroids\""
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
